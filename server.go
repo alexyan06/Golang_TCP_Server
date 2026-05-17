@@ -22,6 +22,7 @@ func newServer() *server {
 
 func (s *server) run() {
 	for cmd := range s.commands {
+		// process all the commands
 		switch cmd.id {
 		case CMD_NICK:
 			s.nick(cmd.client, cmd.args)
@@ -90,7 +91,7 @@ func (s *server) msg(c *client, args []string) {
 		return
 	}
 
-	c.room.broadcast(c, c.nick+": "+strings.Join(args[1:], " "))
+	c.room.broadcast(c, c.nick + ": " + strings.Join(args[1:], " "))
 }
 
 func (s *server) quit(c *client, args []string) {
