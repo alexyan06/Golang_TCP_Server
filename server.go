@@ -20,7 +20,7 @@ func newServer() *server {
 	}
 }
 
-func (s *server) run() {
+func (s *server) run() { // single goroutine that processes every command
 	for cmd := range s.commands {
 		// process all the commands
 		switch cmd.id {
@@ -38,7 +38,7 @@ func (s *server) run() {
 	}
 }
 
-func (s *server) newClient(conn net.Conn) {
+func (s *server) newClient(conn net.Conn) { // creates a client struct and calls readinput
 	log.Printf("new client has connected: %s", conn.RemoteAddr().String())
 
 	c := &client{
@@ -91,7 +91,7 @@ func (s *server) msg(c *client, args []string) {
 		return
 	}
 
-	c.room.broadcast(c, c.nick + ": " + strings.Join(args[1:], " "))
+	c.room.broadcast(c, c.nick+": "+strings.Join(args[1:], " "))
 }
 
 func (s *server) quit(c *client, args []string) {

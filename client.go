@@ -8,10 +8,10 @@ import (
 )
 
 type client struct {
-	conn     net.Conn
-	nick     string
-	room     *room
-	commands chan<- command
+	conn     net.Conn       // TCP connection
+	nick     string         // name
+	room     *room          // which room they're in
+	commands chan<- command // send-only channel to the server
 }
 
 func (c *client) readInput() {

@@ -1,3 +1,5 @@
+// data definitinos of message type
+
 package main
 
 type commandID int

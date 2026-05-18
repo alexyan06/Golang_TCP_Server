@@ -7,7 +7,7 @@ import (
 
 func main() {
 	s := newServer()
-	go s.run()
+	go s.run() // start the command processor in background
 
 	listener, err := net.Listen("tcp", ":8888")
 	if err != nil {
